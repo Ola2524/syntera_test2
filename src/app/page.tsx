@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from "react";
 
 export default function Page() {
   const [activeTab, setActiveTab] = useState<"home" | "about" | "work" | "contact">("home");
-  const [menuOpen, setMenuOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState("");
   const [emailSent, setEmailSent] = useState(false);
@@ -38,7 +37,7 @@ export default function Page() {
       tag: "Product Design",
       year: "2024",
       desc: "A real-time analytics interface for satellite telemetry data. Built with WebGL and custom shader pipelines.",
-      color: "#c8ff00",
+      color: "#6366f1",
     },
     {
       id: 2,
@@ -46,7 +45,7 @@ export default function Page() {
       tag: "Web App",
       year: "2023",
       desc: "Audio-reactive visual synthesizer. Users compose generative art through sound input.",
-      color: "#ff6b35",
+      color: "#f43f5e",
     },
     {
       id: 3,
@@ -54,7 +53,7 @@ export default function Page() {
       tag: "UI System",
       year: "2023",
       desc: "A design system and component library for embedded Linux interfaces on industrial hardware.",
-      color: "#a78bfa",
+      color: "#8b5cf6",
     },
     {
       id: 4,
@@ -62,7 +61,7 @@ export default function Page() {
       tag: "3D / WebGL",
       year: "2022",
       desc: "Geological data visualization tool for mining engineers. Interactive cross-sections and drill path planning.",
-      color: "#38bdf8",
+      color: "#06b6d4",
     },
   ];
 
@@ -88,11 +87,11 @@ export default function Page() {
     setName("");
   }
 
-  const bg = darkMode ? "#0a0a0a" : "#f5f0e8";
-  const fg = darkMode ? "#f0ece0" : "#1a1208";
-  const muted = darkMode ? "#666" : "#999";
-  const accent = "#c8ff00";
-  const border = darkMode ? "#1e1e1e" : "#ddd";
+  const bg = darkMode ? "#0a0a0a" : "#fafafa";
+  const fg = darkMode ? "#fafafa" : "#171717";
+  const muted = darkMode ? "#a3a3a3" : "#737373";
+  const accent = "#6366f1";
+  const border = darkMode ? "#262626" : "#e5e5e5";
 
   return (
     <div
@@ -100,128 +99,139 @@ export default function Page() {
         minHeight: "100vh",
         background: bg,
         color: fg,
-        fontFamily: "'Courier New', Courier, monospace",
-        transition: "background 0.3s, color 0.3s",
+        fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
+        transition: "background 0.4s ease, color 0.4s ease",
         overflowX: "hidden",
       }}
     >
       {/* ─── GLOBAL STYLES ────────────────────────────────────────── */}
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         body { overflow-x: hidden; }
 
-        ::selection { background: #c8ff00; color: #0a0a0a; }
+        ::selection { background: ${accent}; color: #fff; }
 
         .nav-link {
           background: none;
           border: none;
           cursor: pointer;
-          font-family: 'Space Mono', monospace;
-          font-size: 13px;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          padding: 6px 0;
-          transition: color 0.2s;
+          font-family: 'Inter', sans-serif;
+          font-size: 14px;
+          font-weight: 500;
+          letter-spacing: -0.01em;
+          padding: 8px 16px;
+          border-radius: 8px;
+          transition: all 0.2s ease;
           position: relative;
         }
 
-        .nav-link::after {
-          content: '';
-          position: absolute;
-          bottom: 0; left: 0;
-          height: 1px;
-          width: 0;
-          background: #c8ff00;
-          transition: width 0.25s ease;
+        .nav-link:hover {
+          background: ${darkMode ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)"};
         }
 
-        .nav-link:hover::after,
-        .nav-link.active::after {
-          width: 100%;
+        .nav-link.active {
+          color: ${accent};
+          background: ${darkMode ? "rgba(99,102,241,0.1)" : "rgba(99,102,241,0.08)"};
         }
 
         .project-card {
           border: 1px solid transparent;
-          transition: border-color 0.2s, transform 0.2s;
+          border-radius: 16px;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
           cursor: pointer;
+          background: ${darkMode ? "rgba(255,255,255,0.02)" : "#fff"};
         }
 
         .project-card:hover {
-          transform: translateY(-2px);
+          transform: translateY(-4px);
+          box-shadow: 0 20px 40px -12px ${darkMode ? "rgba(0,0,0,0.5)" : "rgba(0,0,0,0.1)"};
+          border-color: ${border};
         }
 
         .skill-pill {
-          display: inline-block;
-          border: 1px solid;
-          font-size: 11px;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          padding: 5px 12px;
+          display: inline-flex;
+          align-items: center;
+          border: 1px solid ${border};
+          background: ${darkMode ? "rgba(255,255,255,0.03)" : "#fff"};
+          font-size: 13px;
+          font-weight: 500;
+          padding: 8px 16px;
           margin: 4px;
-          transition: background 0.2s, color 0.2s;
+          border-radius: 9999px;
+          transition: all 0.2s ease;
           cursor: default;
-          font-family: 'Space Mono', monospace;
+          font-family: 'Inter', sans-serif;
         }
 
         .skill-pill:hover {
-          background: #c8ff00 !important;
-          color: #0a0a0a !important;
-          border-color: #c8ff00 !important;
+          background: ${accent};
+          color: #fff;
+          border-color: ${accent};
+          transform: scale(1.05);
         }
 
         .cta-btn {
-          display: inline-block;
-          background: #c8ff00;
-          color: #0a0a0a;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: ${accent};
+          color: #fff;
           border: none;
-          font-family: 'Space Mono', monospace;
-          font-size: 12px;
-          letter-spacing: 0.15em;
-          text-transform: uppercase;
-          padding: 14px 32px;
+          font-family: 'Inter', sans-serif;
+          font-size: 14px;
+          font-weight: 600;
+          padding: 14px 28px;
+          border-radius: 12px;
           cursor: pointer;
-          transition: opacity 0.2s, transform 0.15s;
+          transition: all 0.2s ease;
+          box-shadow: 0 4px 14px 0 ${accent}40;
         }
 
-        .cta-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+        .cta-btn:hover { 
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px 0 ${accent}60;
+        }
         .cta-btn:active { transform: translateY(0); }
 
         .ghost-btn {
-          display: inline-block;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
           background: transparent;
-          border: 1px solid currentColor;
-          font-family: 'Space Mono', monospace;
-          font-size: 12px;
-          letter-spacing: 0.15em;
-          text-transform: uppercase;
-          padding: 13px 32px;
+          border: 1px solid ${border};
+          font-family: 'Inter', sans-serif;
+          font-size: 14px;
+          font-weight: 500;
+          padding: 14px 28px;
+          border-radius: 12px;
           cursor: pointer;
-          transition: background 0.2s, color 0.2s;
+          transition: all 0.2s ease;
         }
 
         .ghost-btn:hover {
-          background: #c8ff00;
-          border-color: #c8ff00;
-          color: #0a0a0a;
+          background: ${darkMode ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)"};
+          border-color: ${muted};
         }
 
         input, textarea {
-          background: transparent;
-          border: 1px solid;
-          font-family: 'Space Mono', monospace;
-          font-size: 13px;
-          padding: 12px 16px;
+          background: ${darkMode ? "rgba(255,255,255,0.03)" : "#fff"};
+          border: 1px solid ${border};
+          font-family: 'Inter', sans-serif;
+          font-size: 15px;
+          padding: 14px 18px;
           outline: none;
           width: 100%;
-          transition: border-color 0.2s;
+          border-radius: 12px;
+          transition: all 0.2s ease;
           resize: vertical;
         }
 
         input:focus, textarea:focus {
-          border-color: #c8ff00;
+          border-color: ${accent};
+          box-shadow: 0 0 0 3px ${accent}20;
         }
 
         @keyframes ticker {
@@ -233,15 +243,52 @@ export default function Page() {
           0%, 100% { opacity: 1; }
           50% { opacity: 0; }
         }
+
+        @keyframes gradient {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+
+        .gradient-text {
+          background: linear-gradient(135deg, ${accent} 0%, #a855f7 50%, #ec4899 100%);
+          background-size: 200% 200%;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          animation: gradient 4s ease infinite;
+        }
+
+        .stat-card {
+          background: ${darkMode ? "rgba(255,255,255,0.02)" : "#fff"};
+          border: 1px solid ${border};
+          border-radius: 16px;
+          padding: 32px 24px;
+          transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+          border-color: ${accent}40;
+          transform: translateY(-2px);
+        }
+
+        .fade-in {
+          animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
       `}</style>
 
       {/* ─── TICKER BAR ───────────────────────────────────────────── */}
       <div
         style={{
-          background: accent,
-          color: "#0a0a0a",
+          background: `linear-gradient(90deg, ${accent}, #a855f7)`,
+          color: "#fff",
           overflow: "hidden",
-          height: "32px",
+          height: "36px",
           display: "flex",
           alignItems: "center",
         }}
@@ -250,14 +297,13 @@ export default function Page() {
           style={{
             display: "flex",
             whiteSpace: "nowrap",
-            animation: "ticker 18s linear infinite",
-            fontFamily: "'Space Mono', monospace",
-            fontSize: "11px",
-            letterSpacing: "0.12em",
-            textTransform: "uppercase",
+            animation: "ticker 20s linear infinite",
+            fontSize: "12px",
+            fontWeight: 500,
+            letterSpacing: "0.02em",
           }}
         >
-          {Array(6).fill("Available for freelance  ·  Open to collaboration  ·  Based in Lisbon  ·  ").join("")}
+          {Array(6).fill("✦ Available for freelance  ·  Open to collaboration  ·  Based in Lisbon  ·  ").join("")}
         </div>
       </div>
 
@@ -268,37 +314,56 @@ export default function Page() {
           top: 0,
           zIndex: 100,
           background: darkMode
-            ? `rgba(10,10,10,${Math.min(0.97, 0.7 + scrollY / 300)})`
-            : `rgba(245,240,232,${Math.min(0.97, 0.7 + scrollY / 300)})`,
+            ? `rgba(10,10,10,${Math.min(0.98, 0.8 + scrollY / 300)})`
+            : `rgba(250,250,250,${Math.min(0.98, 0.8 + scrollY / 300)})`,
           borderBottom: `1px solid ${border}`,
-          backdropFilter: "blur(12px)",
-          padding: "0 40px",
+          backdropFilter: "blur(20px)",
+          padding: "0 24px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          height: "60px",
-          transition: "background 0.3s",
+          height: "72px",
+          transition: "background 0.3s ease",
         }}
       >
         {/* Logo */}
         <div
           style={{
-            fontFamily: "'Syne', sans-serif",
             fontWeight: 800,
-            fontSize: "20px",
-            letterSpacing: "-0.02em",
+            fontSize: "24px",
+            letterSpacing: "-0.03em",
             cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            gap: "8px",
+            transition: "transform 0.2s ease",
           }}
           onClick={() => setActiveTab("home")}
+          onMouseEnter={(e) => (e.currentTarget as HTMLDivElement).style.transform = "scale(1.02)"}
+          onMouseLeave={(e) => (e.currentTarget as HTMLDivElement).style.transform = "scale(1)"}
         >
-          MK<span style={{ color: accent }}>.</span>
+          <div
+            style={{
+              width: "32px",
+              height: "32px",
+              borderRadius: "10px",
+              background: `linear-gradient(135deg, ${accent}, #a855f7)`,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: "14px",
+              color: "#fff",
+            }}
+          >
+            MK
+          </div>
         </div>
 
         {/* Desktop Nav */}
         <div
           style={{
             display: "flex",
-            gap: "32px",
+            gap: "8px",
             alignItems: "center",
           }}
         >
@@ -306,10 +371,10 @@ export default function Page() {
             <button
               key={tab}
               className={`nav-link ${activeTab === tab ? "active" : ""}`}
-              style={{ color: activeTab === tab ? accent : fg }}
-              onClick={() => { setActiveTab(tab); setMenuOpen(false); }}
+              style={{ color: activeTab === tab ? accent : muted }}
+              onClick={() => { setActiveTab(tab); }}
             >
-              {tab}
+              {tab.charAt(0).toUpperCase() + tab.slice(1)}
             </button>
           ))}
 
@@ -317,96 +382,101 @@ export default function Page() {
           <button
             onClick={() => setDarkMode(!darkMode)}
             style={{
-              background: "none",
+              background: darkMode ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)",
               border: `1px solid ${border}`,
               cursor: "pointer",
               color: fg,
-              width: "36px",
-              height: "36px",
+              width: "40px",
+              height: "40px",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: "14px",
-              transition: "border-color 0.2s",
+              fontSize: "16px",
+              borderRadius: "10px",
+              marginLeft: "8px",
+              transition: "all 0.2s ease",
             }}
             title="Toggle theme"
           >
-            {darkMode ? "☀" : "◐"}
+            {darkMode ? "☀" : "🌙"}
           </button>
         </div>
       </nav>
 
       {/* ─── PAGE CONTENT ─────────────────────────────────────────── */}
-      <main style={{ maxWidth: "1100px", margin: "0 auto", padding: "0 40px" }}>
-
+      <main style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
         {/* ═══════════════ HOME ═══════════════ */}
         {activeTab === "home" && (
-          <div>
+          <div className="fade-in">
             {/* Hero */}
             <section
               style={{
-                paddingTop: "96px",
+                paddingTop: "80px",
                 paddingBottom: "80px",
-                borderBottom: `1px solid ${border}`,
               }}
             >
-              <div
-                style={{
-                  fontFamily: "'Space Mono', monospace",
-                  fontSize: "11px",
-                  letterSpacing: "0.2em",
-                  textTransform: "uppercase",
-                  color: accent,
-                  marginBottom: "32px",
-                }}
-              >
-                [ Portfolio — 2024 ]
-              </div>
-
-              <h1
-                style={{
-                  fontFamily: "'Syne', sans-serif",
-                  fontWeight: 800,
-                  fontSize: "clamp(48px, 8vw, 96px)",
-                  lineHeight: 0.95,
-                  letterSpacing: "-0.03em",
-                  marginBottom: "40px",
-                }}
-              >
-                Michal
-                <br />
-                Kowalski
-                <span style={{ color: accent }}>.</span>
-              </h1>
-
-              <div style={{ display: "flex", gap: "40px", alignItems: "flex-start", flexWrap: "wrap" }}>
-                <p
+              <div>
+                <div
                   style={{
-                    fontFamily: "'Space Mono', monospace",
-                    fontSize: "14px",
-                    lineHeight: 1.8,
-                    color: muted,
-                    maxWidth: "480px",
-                    flex: "1 1 320px",
+                    fontSize: "13px",
+                    fontWeight: 500,
+                    letterSpacing: "0.05em",
+                    textTransform: "uppercase",
+                    color: accent,
+                    marginBottom: "24px",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "8px",
                   }}
                 >
-                  Designer &amp; developer crafting interfaces where aesthetics
-                  and function are indistinguishable. Specialising in
-                  data-heavy applications, immersive 3D experiences, and systems
-                  that scale.
-                </p>
+                  <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: accent }} />
+                  Portfolio 2024
+                </div>
 
-                <div style={{ flex: "0 0 auto", display: "flex", flexDirection: "column", gap: "12px" }}>
-                  <button className="cta-btn" onClick={() => setActiveTab("work")}>
-                    View Work
-                  </button>
-                  <button
-                    className="ghost-btn"
-                    style={{ color: fg }}
-                    onClick={() => setActiveTab("contact")}
+                <h1
+                  style={{
+                    fontWeight: 800,
+                    fontSize: "clamp(48px, 10vw, 96px)",
+                    lineHeight: 0.95,
+                    letterSpacing: "-0.04em",
+                    marginBottom: "32px",
+                  }}
+                >
+                  Michal
+                  <br />
+                  <span className="gradient-text">Kowalski</span>
+                </h1>
+
+                <div style={{ display: "flex", gap: "48px", alignItems: "flex-start", flexWrap: "wrap" }}>
+                  <p
+                    style={{
+                      fontSize: "18px",
+                      lineHeight: 1.7,
+                      color: muted,
+                      maxWidth: "520px",
+                      flex: "1 1 320px",
+                      fontWeight: 400,
+                    }}
                   >
-                    Get in Touch
-                  </button>
+                    Designer & developer crafting interfaces where aesthetics
+                    and function are indistinguishable. Specialising in
+                    data-heavy applications, immersive 3D experiences, and systems
+                    that scale.
+                  </p>
+
+                  <div style={{ flex: "0 0 auto", display: "flex", flexDirection: "column", gap: "12px" }}>
+                    <button className="cta-btn" onClick={() => setActiveTab("work")}>
+                      View Work
+                      <span>→</span>
+                    </button>
+                    <button
+                      className="ghost-btn"
+                      style={{ color: fg }}
+                      onClick={() => setActiveTab("contact")}
+                    >
+                      Get in Touch
+                    </button>
+                  </div>
                 </div>
               </div>
             </section>
@@ -415,8 +485,9 @@ export default function Page() {
             <section
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
-                borderBottom: `1px solid ${border}`,
+                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+                gap: "16px",
+                marginBottom: "80px",
               }}
             >
               {[
@@ -427,29 +498,28 @@ export default function Page() {
               ].map((stat, i) => (
                 <div
                   key={i}
+                  className="stat-card"
                   style={{
-                    padding: "40px 24px",
-                    borderRight: i < 3 ? `1px solid ${border}` : "none",
+                    opacity: 0,
+                    animation: `fadeIn 0.4s ease-out ${i * 0.1}s forwards`,
                   }}
                 >
                   <div
                     style={{
-                      fontFamily: "'Syne', sans-serif",
                       fontWeight: 800,
-                      fontSize: "40px",
+                      fontSize: "48px",
                       color: accent,
                       lineHeight: 1,
                       marginBottom: "8px",
+                      letterSpacing: "-0.02em",
                     }}
                   >
                     {stat.value}
                   </div>
                   <div
                     style={{
-                      fontFamily: "'Space Mono', monospace",
-                      fontSize: "11px",
-                      letterSpacing: "0.1em",
-                      textTransform: "uppercase",
+                      fontSize: "14px",
+                      fontWeight: 500,
                       color: muted,
                     }}
                   >
@@ -460,42 +530,42 @@ export default function Page() {
             </section>
 
             {/* Featured Projects preview */}
-            <section style={{ paddingTop: "64px", paddingBottom: "64px" }}>
+            <section style={{ paddingBottom: "80px" }}>
               <div
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
-                  alignItems: "baseline",
-                  marginBottom: "40px",
+                  alignItems: "center",
+                  marginBottom: "32px",
                 }}
               >
                 <h2
                   style={{
-                    fontFamily: "'Syne', sans-serif",
-                    fontWeight: 800,
-                    fontSize: "32px",
+                    fontWeight: 700,
+                    fontSize: "28px",
                     letterSpacing: "-0.02em",
                   }}
                 >
                   Selected Work
                 </h2>
                 <button
-                  className="nav-link"
-                  style={{ color: muted }}
+                  className="ghost-btn"
+                  style={{ color: muted, padding: "10px 20px", fontSize: "13px" }}
                   onClick={() => setActiveTab("work")}
                 >
-                  All projects →
+                  View all projects →
                 </button>
               </div>
 
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1px", background: border }}>
-                {projects.slice(0, 2).map((p) => (
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "24px" }}>
+                {projects.slice(0, 2).map((p, i) => (
                   <div
                     key={p.id}
+                    className="project-card"
                     style={{
-                      background: bg,
-                      padding: "40px",
-                      cursor: "pointer",
+                      padding: "32px",
+                      opacity: 0,
+                      animation: `fadeIn 0.4s ease-out ${i * 0.1}s forwards`,
                     }}
                     onMouseEnter={() => setHoveredProject(p.id)}
                     onMouseLeave={() => setHoveredProject(null)}
@@ -504,42 +574,41 @@ export default function Page() {
                     {/* Colour swatch */}
                     <div
                       style={{
-                        width: "48px",
-                        height: "48px",
+                        width: "56px",
+                        height: "56px",
                         background: hoveredProject === p.id ? p.color : "transparent",
                         border: `2px solid ${p.color}`,
+                        borderRadius: "14px",
                         marginBottom: "24px",
-                        transition: "background 0.25s",
+                        transition: "all 0.3s ease",
                       }}
                     />
                     <div
                       style={{
-                        fontFamily: "'Space Mono', monospace",
-                        fontSize: "10px",
-                        letterSpacing: "0.2em",
+                        fontSize: "12px",
+                        fontWeight: 600,
+                        letterSpacing: "0.02em",
                         textTransform: "uppercase",
                         color: p.color,
-                        marginBottom: "10px",
+                        marginBottom: "12px",
                       }}
                     >
                       {p.tag} · {p.year}
                     </div>
                     <h3
                       style={{
-                        fontFamily: "'Syne', sans-serif",
                         fontWeight: 700,
-                        fontSize: "22px",
+                        fontSize: "24px",
                         marginBottom: "12px",
-                        letterSpacing: "-0.01em",
+                        letterSpacing: "-0.02em",
                       }}
                     >
                       {p.title}
                     </h3>
                     <p
                       style={{
-                        fontFamily: "'Space Mono', monospace",
-                        fontSize: "12px",
-                        lineHeight: 1.75,
+                        fontSize: "15px",
+                        lineHeight: 1.6,
                         color: muted,
                       }}
                     >
@@ -554,44 +623,46 @@ export default function Page() {
 
         {/* ═══════════════ ABOUT ═══════════════ */}
         {activeTab === "about" && (
-          <div style={{ paddingTop: "80px", paddingBottom: "80px" }}>
+          <div className="fade-in" style={{ paddingTop: "64px", paddingBottom: "80px" }}>
             <div
               style={{
-                fontFamily: "'Space Mono', monospace",
-                fontSize: "11px",
-                letterSpacing: "0.2em",
+                fontSize: "13px",
+                fontWeight: 500,
+                letterSpacing: "0.05em",
                 textTransform: "uppercase",
                 color: accent,
                 marginBottom: "24px",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
               }}
             >
-              [ About ]
+              <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: accent }} />
+              About
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "80px", alignItems: "start" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "64px", alignItems: "start" }}>
               <div>
                 <h2
                   style={{
-                    fontFamily: "'Syne', sans-serif",
                     fontWeight: 800,
-                    fontSize: "48px",
+                    fontSize: "clamp(36px, 5vw, 56px)",
                     letterSpacing: "-0.03em",
-                    lineHeight: 1,
+                    lineHeight: 1.1,
                     marginBottom: "32px",
                   }}
                 >
                   Craft over
                   <br />
-                  <span style={{ color: accent }}>everything.</span>
+                  <span className="gradient-text">everything.</span>
                 </h2>
 
                 <p
                   style={{
-                    fontFamily: "'Space Mono', monospace",
-                    fontSize: "13px",
-                    lineHeight: 1.9,
+                    fontSize: "16px",
+                    lineHeight: 1.8,
                     color: muted,
-                    marginBottom: "20px",
+                    marginBottom: "24px",
                   }}
                 >
                   I started building websites at 14, which means I&apos;ve spent
@@ -602,11 +673,10 @@ export default function Page() {
 
                 <p
                   style={{
-                    fontFamily: "'Space Mono', monospace",
-                    fontSize: "13px",
-                    lineHeight: 1.9,
+                    fontSize: "16px",
+                    lineHeight: 1.8,
                     color: muted,
-                    marginBottom: "32px",
+                    marginBottom: "40px",
                   }}
                 >
                   I believe interfaces should be invisible — tools that amplify
@@ -619,41 +689,43 @@ export default function Page() {
                 <div
                   style={{
                     border: `1px solid ${border}`,
-                    padding: "24px",
-                    display: "inline-block",
+                    borderRadius: "16px",
+                    padding: "28px",
+                    background: darkMode ? "rgba(255,255,255,0.02)" : "#fff",
                   }}
                 >
                   <div
                     style={{
-                      fontFamily: "'Space Mono', monospace",
-                      fontSize: "10px",
-                      letterSpacing: "0.2em",
+                      fontSize: "12px",
+                      fontWeight: 600,
+                      letterSpacing: "0.05em",
                       textTransform: "uppercase",
                       color: muted,
-                      marginBottom: "8px",
+                      marginBottom: "12px",
                     }}
                   >
                     Cups of coffee today
                   </div>
                   <div
                     style={{
-                      fontFamily: "'Syne', sans-serif",
                       fontWeight: 800,
-                      fontSize: "48px",
+                      fontSize: "56px",
                       color: accent,
                       lineHeight: 1,
                       fontVariantNumeric: "tabular-nums",
+                      letterSpacing: "-0.02em",
                     }}
                   >
                     {count < 10 ? `0${count}` : count}
                     <span
                       style={{
                         display: "inline-block",
-                        width: "2px",
-                        height: "36px",
+                        width: "3px",
+                        height: "44px",
                         background: accent,
-                        marginLeft: "4px",
+                        marginLeft: "8px",
                         verticalAlign: "middle",
+                        borderRadius: "2px",
                         animation: "blink 1s step-end infinite",
                       }}
                     />
@@ -665,17 +737,17 @@ export default function Page() {
               <div>
                 <div
                   style={{
-                    fontFamily: "'Space Mono', monospace",
-                    fontSize: "11px",
-                    letterSpacing: "0.2em",
+                    fontSize: "13px",
+                    fontWeight: 600,
+                    letterSpacing: "0.02em",
                     textTransform: "uppercase",
                     color: muted,
                     marginBottom: "20px",
+                    paddingBottom: "16px",
                     borderBottom: `1px solid ${border}`,
-                    paddingBottom: "12px",
                   }}
                 >
-                  Tools &amp; Technologies
+                  Tools & Technologies
                 </div>
 
                 <div style={{ marginBottom: "48px" }}>
@@ -683,7 +755,7 @@ export default function Page() {
                     <span
                       key={s}
                       className="skill-pill"
-                      style={{ color: muted, borderColor: border }}
+                      style={{ color: fg }}
                     >
                       {s}
                     </span>
@@ -693,14 +765,14 @@ export default function Page() {
                 {/* Timeline */}
                 <div
                   style={{
-                    fontFamily: "'Space Mono', monospace",
-                    fontSize: "11px",
-                    letterSpacing: "0.2em",
+                    fontSize: "13px",
+                    fontWeight: 600,
+                    letterSpacing: "0.02em",
                     textTransform: "uppercase",
                     color: muted,
                     marginBottom: "20px",
+                    paddingBottom: "16px",
                     borderBottom: `1px solid ${border}`,
-                    paddingBottom: "12px",
                   }}
                 >
                   Experience
@@ -717,26 +789,26 @@ export default function Page() {
                     style={{
                       display: "flex",
                       gap: "24px",
-                      padding: "16px 0",
+                      padding: "20px 0",
                       borderBottom: `1px solid ${border}`,
                     }}
                   >
                     <div
                       style={{
-                        fontFamily: "'Space Mono', monospace",
-                        fontSize: "11px",
+                        fontSize: "13px",
+                        fontWeight: 500,
                         color: muted,
                         whiteSpace: "nowrap",
-                        flex: "0 0 72px",
+                        flex: "0 0 80px",
                       }}
                     >
                       {job.year}
                     </div>
                     <div>
-                      <div style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: "14px" }}>
+                      <div style={{ fontWeight: 600, fontSize: "15px", marginBottom: "4px" }}>
                         {job.role}
                       </div>
-                      <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: accent }}>
+                      <div style={{ fontSize: "13px", fontWeight: 500, color: accent }}>
                         {job.company}
                       </div>
                     </div>
@@ -749,55 +821,60 @@ export default function Page() {
 
         {/* ═══════════════ WORK ═══════════════ */}
         {activeTab === "work" && (
-          <div style={{ paddingTop: "80px", paddingBottom: "80px" }}>
+          <div className="fade-in" style={{ paddingTop: "64px", paddingBottom: "80px" }}>
             <div
               style={{
-                fontFamily: "'Space Mono', monospace",
-                fontSize: "11px",
-                letterSpacing: "0.2em",
+                fontSize: "13px",
+                fontWeight: 500,
+                letterSpacing: "0.05em",
                 textTransform: "uppercase",
                 color: accent,
                 marginBottom: "24px",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
               }}
             >
-              [ Work — {projects.length} projects ]
+              <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: accent }} />
+              Work — {projects.length} projects
             </div>
 
             <h2
               style={{
-                fontFamily: "'Syne', sans-serif",
                 fontWeight: 800,
-                fontSize: "48px",
+                fontSize: "clamp(36px, 5vw, 56px)",
                 letterSpacing: "-0.03em",
-                marginBottom: "56px",
+                marginBottom: "48px",
+                lineHeight: 1.1,
               }}
             >
               Selected
               <br />
-              Projects
+              <span className="gradient-text">Projects</span>
             </h2>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "1px", background: border }}>
-              {projects.map((p) => (
+            <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+              {projects.map((p, i) => (
                 <div
                   key={p.id}
                   className="project-card"
                   style={{
-                    background: bg,
-                    padding: "40px",
+                    padding: "32px",
                     display: "grid",
-                    gridTemplateColumns: "80px 1fr 1fr auto",
+                    gridTemplateColumns: "60px 1fr 1fr auto",
                     gap: "32px",
                     alignItems: "center",
-                    borderColor: hoveredProject === p.id ? p.color : "transparent",
+                    borderColor: hoveredProject === p.id ? p.color : border,
+                    opacity: 0,
+                    animation: `fadeIn 0.4s ease-out ${i * 0.1}s forwards`,
                   }}
                   onMouseEnter={() => setHoveredProject(p.id)}
                   onMouseLeave={() => setHoveredProject(null)}
                 >
                   <div
                     style={{
-                      fontFamily: "'Space Mono', monospace",
-                      fontSize: "12px",
+                      fontSize: "14px",
+                      fontWeight: 600,
                       color: muted,
                     }}
                   >
@@ -807,10 +884,9 @@ export default function Page() {
                   <div>
                     <h3
                       style={{
-                        fontFamily: "'Syne', sans-serif",
                         fontWeight: 700,
-                        fontSize: "24px",
-                        letterSpacing: "-0.01em",
+                        fontSize: "22px",
+                        letterSpacing: "-0.02em",
                         marginBottom: "6px",
                       }}
                     >
@@ -818,9 +894,9 @@ export default function Page() {
                     </h3>
                     <div
                       style={{
-                        fontFamily: "'Space Mono', monospace",
-                        fontSize: "10px",
-                        letterSpacing: "0.15em",
+                        fontSize: "12px",
+                        fontWeight: 600,
+                        letterSpacing: "0.02em",
                         textTransform: "uppercase",
                         color: p.color,
                       }}
@@ -831,9 +907,8 @@ export default function Page() {
 
                   <p
                     style={{
-                      fontFamily: "'Space Mono', monospace",
-                      fontSize: "12px",
-                      lineHeight: 1.75,
+                      fontSize: "15px",
+                      lineHeight: 1.6,
                       color: muted,
                     }}
                   >
@@ -842,15 +917,15 @@ export default function Page() {
 
                   <div
                     style={{
-                      fontFamily: "'Space Mono', monospace",
-                      fontSize: "12px",
+                      fontSize: "14px",
+                      fontWeight: 500,
                       color: muted,
                       textAlign: "right",
                       whiteSpace: "nowrap",
                     }}
                   >
                     {p.year}
-                    <div style={{ color: p.color, marginTop: "4px", fontSize: "16px" }}>→</div>
+                    <div style={{ color: p.color, marginTop: "8px", fontSize: "20px" }}>→</div>
                   </div>
                 </div>
               ))}
@@ -860,41 +935,43 @@ export default function Page() {
 
         {/* ═══════════════ CONTACT ═══════════════ */}
         {activeTab === "contact" && (
-          <div style={{ paddingTop: "80px", paddingBottom: "80px" }}>
+          <div className="fade-in" style={{ paddingTop: "64px", paddingBottom: "80px" }}>
             <div
               style={{
-                fontFamily: "'Space Mono', monospace",
-                fontSize: "11px",
-                letterSpacing: "0.2em",
+                fontSize: "13px",
+                fontWeight: 500,
+                letterSpacing: "0.05em",
                 textTransform: "uppercase",
                 color: accent,
                 marginBottom: "24px",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
               }}
             >
-              [ Contact ]
+              <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: accent }} />
+              Contact
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "80px", alignItems: "start" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "64px", alignItems: "start" }}>
               <div>
                 <h2
                   style={{
-                    fontFamily: "'Syne', sans-serif",
                     fontWeight: 800,
-                    fontSize: "48px",
+                    fontSize: "clamp(36px, 5vw, 56px)",
                     letterSpacing: "-0.03em",
-                    lineHeight: 1,
+                    lineHeight: 1.1,
                     marginBottom: "24px",
                   }}
                 >
                   Let&apos;s build
                   <br />
-                  <span style={{ color: accent }}>something.</span>
+                  <span className="gradient-text">something.</span>
                 </h2>
 
                 <p
                   style={{
-                    fontFamily: "'Space Mono', monospace",
-                    fontSize: "13px",
+                    fontSize: "16px",
                     lineHeight: 1.8,
                     color: muted,
                     marginBottom: "48px",
@@ -915,15 +992,15 @@ export default function Page() {
                     style={{
                       display: "flex",
                       justifyContent: "space-between",
-                      padding: "14px 0",
+                      padding: "16px 0",
                       borderBottom: `1px solid ${border}`,
                     }}
                   >
                     <span
                       style={{
-                        fontFamily: "'Space Mono', monospace",
-                        fontSize: "11px",
-                        letterSpacing: "0.1em",
+                        fontSize: "13px",
+                        fontWeight: 600,
+                        letterSpacing: "0.02em",
                         textTransform: "uppercase",
                         color: muted,
                       }}
@@ -932,8 +1009,8 @@ export default function Page() {
                     </span>
                     <span
                       style={{
-                        fontFamily: "'Space Mono', monospace",
-                        fontSize: "12px",
+                        fontSize: "14px",
+                        fontWeight: 500,
                         color: fg,
                       }}
                     >
@@ -947,28 +1024,29 @@ export default function Page() {
               <div
                 style={{
                   border: `1px solid ${border}`,
+                  borderRadius: "20px",
                   padding: "40px",
+                  background: darkMode ? "rgba(255,255,255,0.02)" : "#fff",
                 }}
               >
                 {emailSent ? (
                   <div style={{ textAlign: "center", padding: "40px 0" }}>
                     <div
                       style={{
-                        fontFamily: "'Syne', sans-serif",
                         fontWeight: 800,
-                        fontSize: "32px",
+                        fontSize: "36px",
                         color: accent,
                         marginBottom: "16px",
+                        letterSpacing: "-0.02em",
                       }}
                     >
                       Sent!
                     </div>
                     <p
                       style={{
-                        fontFamily: "'Space Mono', monospace",
-                        fontSize: "12px",
+                        fontSize: "15px",
                         color: muted,
-                        lineHeight: 1.8,
+                        lineHeight: 1.7,
                       }}
                     >
                       Thanks for reaching out. I&apos;ll be in touch shortly.
@@ -982,17 +1060,17 @@ export default function Page() {
                     </button>
                   </div>
                 ) : (
-                  <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
                     <div>
                       <label
                         style={{
                           display: "block",
-                          fontFamily: "'Space Mono', monospace",
-                          fontSize: "10px",
-                          letterSpacing: "0.2em",
+                          fontSize: "13px",
+                          fontWeight: 600,
+                          letterSpacing: "0.02em",
                           textTransform: "uppercase",
                           color: muted,
-                          marginBottom: "8px",
+                          marginBottom: "10px",
                         }}
                       >
                         Name
@@ -1002,7 +1080,7 @@ export default function Page() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Your name"
-                        style={{ color: fg, borderColor: border }}
+                        style={{ color: fg }}
                       />
                     </div>
 
@@ -1010,12 +1088,12 @@ export default function Page() {
                       <label
                         style={{
                           display: "block",
-                          fontFamily: "'Space Mono', monospace",
-                          fontSize: "10px",
-                          letterSpacing: "0.2em",
+                          fontSize: "13px",
+                          fontWeight: 600,
+                          letterSpacing: "0.02em",
                           textTransform: "uppercase",
                           color: muted,
-                          marginBottom: "8px",
+                          marginBottom: "10px",
                         }}
                       >
                         Email
@@ -1025,7 +1103,7 @@ export default function Page() {
                         value={email}
                         onChange={(e) => { setEmail(e.target.value); setEmailError(""); }}
                         placeholder="your@email.com"
-                        style={{ color: fg, borderColor: emailError ? "#ff4444" : border }}
+                        style={{ color: fg, borderColor: emailError ? "#ef4444" : border }}
                       />
                     </div>
 
@@ -1033,12 +1111,12 @@ export default function Page() {
                       <label
                         style={{
                           display: "block",
-                          fontFamily: "'Space Mono', monospace",
-                          fontSize: "10px",
-                          letterSpacing: "0.2em",
+                          fontSize: "13px",
+                          fontWeight: 600,
+                          letterSpacing: "0.02em",
                           textTransform: "uppercase",
                           color: muted,
-                          marginBottom: "8px",
+                          marginBottom: "10px",
                         }}
                       >
                         Message
@@ -1048,24 +1126,28 @@ export default function Page() {
                         value={message}
                         onChange={(e) => { setMessage(e.target.value); setEmailError(""); }}
                         placeholder="Tell me about your project..."
-                        style={{ color: fg, borderColor: emailError ? "#ff4444" : border }}
+                        style={{ color: fg, borderColor: emailError ? "#ef4444" : border }}
                       />
                     </div>
 
                     {emailError && (
                       <div
                         style={{
-                          fontFamily: "'Space Mono', monospace",
-                          fontSize: "11px",
-                          color: "#ff4444",
+                          fontSize: "13px",
+                          fontWeight: 500,
+                          color: "#ef4444",
+                          padding: "8px 12px",
+                          background: "rgba(239,68,68,0.1)",
+                          borderRadius: "8px",
                         }}
                       >
                         {emailError}
                       </div>
                     )}
 
-                    <button className="cta-btn" onClick={handleEmailSubmit} style={{ alignSelf: "flex-start" }}>
+                    <button className="cta-btn" onClick={handleEmailSubmit} style={{ alignSelf: "flex-start", marginTop: "8px" }}>
                       Send Message
+                      <span>→</span>
                     </button>
                   </div>
                 )}
@@ -1079,19 +1161,19 @@ export default function Page() {
       <footer
         style={{
           borderTop: `1px solid ${border}`,
-          padding: "32px 40px",
+          padding: "32px 24px",
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          maxWidth: "1100px",
+          maxWidth: "1200px",
           margin: "0 auto",
         }}
       >
         <div
           style={{
-            fontFamily: "'Space Mono', monospace",
-            fontSize: "11px",
-            letterSpacing: "0.1em",
+            fontSize: "13px",
+            fontWeight: 500,
+            letterSpacing: "0.02em",
             color: muted,
           }}
         >
@@ -1099,9 +1181,9 @@ export default function Page() {
         </div>
         <div
           style={{
-            fontFamily: "'Space Mono', monospace",
-            fontSize: "11px",
-            letterSpacing: "0.1em",
+            fontSize: "13px",
+            fontWeight: 500,
+            letterSpacing: "0.02em",
             color: muted,
           }}
         >
